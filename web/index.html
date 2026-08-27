@@ -356,7 +356,24 @@
       return true;
     }
 
+    // 页面内锚点平滑滚动（避免预览环境把 # 当路由）
+    function bindAnchorScroll() {
+      document.querySelectorAll('a[href^="#"]').forEach(function (el) {
+        if (el.classList.contains('download-btn')) return;
+        el.addEventListener('click', function (e) {
+          var id = el.getAttribute('href').slice(1);
+          if (!id) return;
+          var target = document.getElementById(id);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    }
+
     bindDownloadLinks();
+    bindAnchorScroll();
   </script>
 </body>
 </html>
