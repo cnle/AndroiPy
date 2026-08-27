@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AndroiPy · 安卓上的开源 Python IDE</title>
-  <meta name="description" content="AndroiPy 是一款运行在安卓手机/平板上的开源 Python IDE，内置自包含 Termux Python 3.11 环境，支持代码编辑、智能补全、内置终端、pip 安装与 Web 预览。" />
+  <meta name="description" content="AndroiPy 是一款运行在安卓手机/平板上的开源 Python IDE，内置自包含 Termux Python 3.11 环境，支持代码编辑、智能补全、内置终端、pip 安装、Web 预览、Git 集成与多文件工作区。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -22,9 +22,15 @@
     </div>
     <nav class="nav-links">
       <a href="#features">功能</a>
+      <a href="#why">为什么</a>
+      <a href="#showcase">亮点</a>
+      <a href="#arch">架构</a>
       <a href="#modes">用户模式</a>
+      <a href="#scenes">场景</a>
+      <a href="#roadmap">路线图</a>
+      <a href="#faq">FAQ</a>
       <a href="#download">下载</a>
-      <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/linwenhao123456/AndroiPy" target="_blank" rel="noopener">GitHub</a>
     </nav>
     <a class="btn btn-ghost" href="#download">立即下载</a>
   </header>
@@ -35,7 +41,7 @@
     <h1>把完整的 <span class="neon">Python IDE</span><br/>装进你的安卓设备</h1>
     <p class="subtitle">
       在手机或平板上编写、运行完整 Python 程序 —— 科学计算、网络请求、GUI、Web 服务，
-      内置终端、pip 在线装库、Git 集成，开箱即用。
+      内置终端、pip 在线装库、Git 集成，开箱即用。无需 root、无需另装 Termux。
     </p>
     <div class="cta">
       <a class="btn btn-primary" href="#download">下载 APK</a>
@@ -49,23 +55,31 @@
       <pre class="term-body"><code><span class="prompt">~/workspace $</span> python main.py
 <span class="out">Hello, AndroiPy! 🚀</span>
 <span class="prompt">~/workspace $</span> pip install numpy
-<span class="out">Successfully installed numpy-2.x</span></code></pre>
+<span class="out">Successfully installed numpy-2.x</span>
+<span class="prompt">~/workspace $</span> flask run
+<span class="out">* Running on http://127.0.0.1:5000 (WebView 内预览)</span></code></pre>
     </div>
   </section>
 
   <!-- 功能 -->
   <section id="features" class="section">
     <h2 class="section-title">核心功能</h2>
+    <p class="section-sub">一个 App，覆盖从写代码到运行、调试、部署的完整链路。</p>
     <div class="grid">
       <div class="card glass">
         <div class="icon">⌨️</div>
         <h3>专业代码编辑器</h3>
-        <p>Python 语法高亮、行号、明暗主题、智能补全与函数签名提示（pylsp 驱动）、实时语法检查下划线。</p>
+        <p>Python 语法高亮、行号、明暗主题切换、软键盘符号栏、实时语法检查下划线（lint）。</p>
+      </div>
+      <div class="card glass">
+        <div class="icon">💡</div>
+        <h3>智能补全（LSP）</h3>
+        <p>基于 pylsp 的代码自动补全与函数签名提示，边写边提示，减少查文档。</p>
       </div>
       <div class="card glass">
         <div class="icon">🐍</div>
         <h3>内置 Python 3.11</h3>
-        <p>基于 Termux 的自包含运行环境，无需另装 Termux：标准库、科学计算、网络、GUI 全场景支持。</p>
+        <p>基于 Termux 的自包含运行环境，首次启动自动解压，离线可用，无需另装 Termux。</p>
       </div>
       <div class="card glass">
         <div class="icon">📦</div>
@@ -78,6 +92,11 @@
         <p>伪终端对接 bash / python，支持 shell 命令与交互式 REPL，复制粘贴一应俱全。</p>
       </div>
       <div class="card glass">
+        <div class="icon">📁</div>
+        <h3>多文件工作区</h3>
+        <p>文件树管理、跨文件 import、真实目录结构，支持完整项目而非单脚本。</p>
+      </div>
+      <div class="card glass">
         <div class="icon">🌐</div>
         <h3>Web 服务预览</h3>
         <p>运行 Flask / FastAPI 本地服务，App 内 WebView 即时预览你的网页。</p>
@@ -87,7 +106,120 @@
         <h3>Git / GitHub 集成</h3>
         <p>App 内克隆、提交、拉取仓库，通过 Token 安全鉴权，配合开源定位。</p>
       </div>
+      <div class="card glass">
+        <div class="icon">📚</div>
+        <h3>示例库与新手引导</h3>
+        <p>按用户模式分组的示例代码 + 首次使用引导，零基础也能快速上手。</p>
+      </div>
     </div>
+  </section>
+
+  <!-- 为什么选 AndroiPy -->
+  <section id="why" class="section">
+    <h2 class="section-title">为什么选 AndroiPy</h2>
+    <p class="section-sub">相对"在手机上折腾 Python"的其它方案，AndroiPy 把复杂留给自己。</p>
+    <div class="grid why">
+      <div class="why-item glass">
+        <div class="why-title"><span class="why-emoji">⚡</span> 零配置开箱即用</div>
+        <p>内置完整 Python 运行环境，装好 App 就能写代码跑程序，不用手动配 PATH、装插件、root 设备。</p>
+      </div>
+      <div class="why-item glass">
+        <div class="why-title"><span class="why-emoji">🧩</span> 真项目而非玩具</div>
+        <p>多文件工作区 + 跨文件 import + 真实目录，能跑完整工程，而非只能执行单段代码片段。</p>
+      </div>
+      <div class="why-item glass">
+        <div class="why-title"><span class="why-emoji">📴</span> 离线也能用</div>
+        <p>运行环境自包含，地铁、飞机、无网环境照常写代码跑脚本，联网只是为了装新库。</p>
+      </div>
+      <div class="why-item glass">
+        <div class="why-title"><span class="why-emoji">🔓</span> 开源可审计</div>
+        <p>MIT 协议，全部代码公开在 GitHub。无隐私后门、无功能阉割、可自由 fork 改造。</p>
+      </div>
+      <div class="why-item glass">
+        <div class="why-title"><span class="why-emoji">📐</span> 响应式双端</div>
+        <p>同一套界面自动适配手机竖屏与平板大屏，输入方式（触控/外接键鼠）智能切换。</p>
+      </div>
+      <div class="why-item glass">
+        <div class="why-title"><span class="why-emoji">🛠️</span> 终端即生产力</div>
+        <p>不只是跑 Python：shell 命令、git 操作、文件管理全在终端里，移动端也能当轻量工作站。</p>
+      </div>
+    </div>
+
+    <!-- 对比表 -->
+    <h3 class="compare-head">方案对比</h3>
+    <div class="compare glass">
+      <table>
+        <thead>
+          <tr><th>能力</th><th>AndroiPy</th><th>纯 Termux</th><th>在线 Python 沙盒</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>开箱即用（免配置）</td><td class="yes">✓</td><td class="no">需手动配置</td><td class="yes">✓</td></tr>
+          <tr><td>离线可用</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">✗</td></tr>
+          <tr><td>图形化编辑器 + 补全</td><td class="yes">✓</td><td class="partial">靠 vim/nano</td><td class="partial">有限</td></tr>
+          <tr><td>多文件项目</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">✗</td></tr>
+          <tr><td>Web 服务本地预览</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">✗</td></tr>
+          <tr><td>数据/代码留存本地</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">✗</td></tr>
+          <tr><td>原生 App 体验</td><td class="yes">✓</td><td class="no">终端体验</td><td class="partial">浏览器</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 亮点展示 -->
+  <section id="showcase" class="section">
+    <h2 class="section-title">设计与体验亮点</h2>
+    <p class="section-sub">为移动端重新设计的编码体验。</p>
+    <div class="grid showcase">
+      <div class="show glass">
+        <div class="show-icon">⌨️</div>
+        <h3>软键盘符号栏</h3>
+        <p>编码常用符号（<code>:</code> <code>()</code> <code>{}</code> <code>=&gt;</code> <code>def</code>）一键输入，不必在移动键盘里翻找。</p>
+      </div>
+      <div class="show glass">
+        <div class="show-icon">🌗</div>
+        <h3>明暗双主题</h3>
+        <p>深夜护眼暗色与明亮阅读主题一键切换，长时间 coding 不刺眼。</p>
+      </div>
+      <div class="show glass">
+        <div class="show-icon">📲</div>
+        <h3>手机 / 平板自适应</h3>
+        <p>手机紧凑单栏、平板多栏分屏，外接键盘时自动进入"桌面感"布局。</p>
+      </div>
+      <div class="show glass">
+        <div class="show-icon">🔔</div>
+        <h3>运行结果即时反馈</h3>
+        <p>终端 / 输出 / 预览三个标签页，运行后在对应面板即时看到 stdout、stderr 与网页。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 技术架构 -->
+  <section id="arch" class="section">
+    <h2 class="section-title">技术架构</h2>
+    <p class="section-sub">Flutter 负责体验，原生插件负责能力，自包含环境负责运行。</p>
+    <div class="arch glass">
+      <div class="arch-row">
+        <div class="arch-node ui">Flutter / Dart<br/><small>编辑器 · 终端 · 文件 · 预览 · Git</small></div>
+      </div>
+      <div class="arch-arrow">↓ Platform Channel ↓</div>
+      <div class="arch-row">
+        <div class="arch-node native">Android (Kotlin) 原生插件</div>
+      </div>
+      <div class="arch-row arch-split">
+        <div class="arch-node plugin">PtyPlugin<br/><small>进程桥接 stdin/stdout/stderr</small></div>
+        <div class="arch-node plugin">BootstrapPlugin<br/><small>首启解压 + 目录</small></div>
+      </div>
+      <div class="arch-arrow">↓ 运行 ↓</div>
+      <div class="arch-row">
+        <div class="arch-node env">内置 Termux 风格 Python 3.11 环境 (usr/)</div>
+      </div>
+    </div>
+    <ul class="arch-points">
+      <li><strong>PtyPlugin</strong>：通过 <code>ProcessBuilder</code> 拉起 App 私有目录中的 <code>python</code> / <code>bash</code>，线程桥接 IO 流到 Dart 层。</li>
+      <li><strong>BootstrapManager</strong>：首启将内置 <code>usr.tar</code> 解压到私有目录，后续由 <code>PythonRuntime</code> 统一管理运行 / REPL / shell 会话。</li>
+      <li><strong>LspClient</strong>：以 stdio JSON-RPC 与 <code>pylsp</code> 通信，提供补全与诊断。</li>
+      <li>技术栈：Flutter 3.47 · Kotlin 2.2 · Gradle 8.14 · minSdk 24 (Android 7.0+)。</li>
+    </ul>
   </section>
 
   <!-- 用户模式 -->
@@ -102,6 +234,82 @@
     </div>
   </section>
 
+  <!-- 应用场景 -->
+  <section id="scenes" class="section">
+    <h2 class="section-title">能用来做什么</h2>
+    <p class="section-sub">从学习到生产力的真实场景。</p>
+    <div class="grid scenes">
+      <div class="scene glass">
+        <h3>📖 学习 Python</h3>
+        <p>通勤路上跟着示例敲代码，即时看输出，零门槛入门编程。</p>
+      </div>
+      <div class="scene glass">
+        <h3>📊 移动端数据分析</h3>
+        <p>用 pandas 读 CSV、matplotlib 画图，平板上做轻量分析演示。</p>
+      </div>
+      <div class="scene glass">
+        <h3>🤖 自动化脚本</h3>
+        <p>文件批量重命名、文本处理、定时任务，手机就是便携脚本机。</p>
+      </div>
+      <div class="scene glass">
+        <h3>🌐 本地 Web 原型</h3>
+        <p>Flask / FastAPI 写接口，WebView 里直接预览，前端联调随身带。</p>
+      </div>
+      <div class="scene glass">
+        <h3>🔧 运维 / 服务器</h3>
+        <p>ssh 客户端配合脚本、快速验证 API、查看 JSON，现场排障。</p>
+      </div>
+      <div class="scene glass">
+        <h3>💡 灵感验证</h3>
+        <p>突然想到一个算法或小工具，随手写随手跑，不必开电脑。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 路线图 -->
+  <section id="roadmap" class="section">
+    <h2 class="section-title">路线图</h2>
+    <p class="section-sub">持续改进中。</p>
+    <div class="roadmap">
+      <div class="rm-item done"><span class="rm-dot"></span><div><strong>已完成</strong>编辑器 · 终端 · pip · 多文件 · Web 预览 · Git 集成</div></div>
+      <div class="rm-item doing"><span class="rm-dot"></span><div><strong>进行中</strong>更完善的 LSP 诊断与重构</div></div>
+      <div class="rm-item todo"><span class="rm-dot"></span><div><strong>规划中</strong>断点调试（变量查看）</div></div>
+      <div class="rm-item todo"><span class="rm-dot"></span><div><strong>规划中</strong>更多示例模板与代码片段市场</div></div>
+      <div class="rm-item todo"><span class="rm-dot"></span><div><strong>规划中</strong>iOS / 桌面端探索</div></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section">
+    <h2 class="section-title">常见问题</h2>
+    <div class="faq">
+      <details class="faq-item glass">
+        <summary>需要 root 或单独安装 Termux 吗？</summary>
+        <p>不需要。AndroiPy 内置自包含的 Termux 风格 Python 环境，安装 App 即可使用。</p>
+      </details>
+      <details class="faq-item glass">
+        <summary>支持哪些安卓版本？</summary>
+        <p>Android 7.0+（minSdk 24），覆盖绝大多数在役设备，手机与平板均适配。</p>
+      </details>
+      <details class="faq-item glass">
+        <summary>能安装第三方库吗？</summary>
+        <p>能。在终端用 <code>pip install</code> 在线安装；标准库、科学计算栈（numpy / pandas 等）开箱即用。</p>
+      </details>
+      <details class="faq-item glass">
+        <summary>代码和数据存在哪里？</summary>
+        <p>全部存于 App 私有工作区，离线可用、本地留存，不上传云端。</p>
+      </details>
+      <details class="faq-item glass">
+        <summary>支持断点调试吗？</summary>
+        <p>当前版本聚焦"运行 + 输出"，断点调试在路线图中，后续版本提供。</p>
+      </details>
+      <details class="faq-item glass">
+        <summary>项目开源吗？可以改吗？</summary>
+        <p>完全开源（MIT）。代码在 GitHub，可自由 fork、学习、二次开发。</p>
+      </details>
+    </div>
+  </section>
+
   <!-- 下载 -->
   <section id="download" class="section">
     <div class="download-box glass">
@@ -113,7 +321,7 @@
           <div class="dl-title">下载 APK</div>
           <div class="dl-meta">最新版本 · 自包含 Python 环境</div>
         </a>
-        <a class="dl-card" href="https://github.com/" target="_blank" rel="noopener">
+        <a class="dl-card" href="https://github.com/linwenhao123456/AndroiPy" target="_blank" rel="noopener">
           <div class="dl-icon">⭐</div>
           <div class="dl-title">GitHub 源码</div>
           <div class="dl-meta">查看文档 · 参与贡献</div>
@@ -124,9 +332,9 @@
   </section>
 
   <footer class="footer">
-    <span>© 2026 AndroiPy · 基于 Flutter 与 Termux 构建</span>
+    <span>© 2026 AndroiPy · 基于 Flutter 与 Termux 构建 · MIT License</span>
     <span class="footer-links">
-      <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/linwenhao123456/AndroiPy" target="_blank" rel="noopener">GitHub</a>
       <a href="#download">下载</a>
     </span>
   </footer>
