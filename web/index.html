@@ -327,7 +327,7 @@
           <div class="dl-meta">查看文档 · 参与贡献</div>
         </a>
       </div>
-      <p id="dl-note" class="dl-note">下载链接即将上线，敬请期待。</p>
+      <p id="dl-note" class="dl-note">下载链接：夸克网盘 · 提取码 <code>5HZv</code></p>
     </div>
   </section>
 
@@ -341,11 +341,12 @@
 
   <script>
     // 下载链接稍后由云端部署时填入
-    const APK_URL = ""; // TODO: 部署时替换为真实 APK 下载地址
+    const APK_URL = "https://pan.quark.cn/s/3d580a000796?pwd=5HZv";
     const link = document.getElementById('apk-link');
     if (APK_URL) {
       link.setAttribute('href', APK_URL);
-      document.getElementById('dl-note').style.display = 'none';
+      link.setAttribute('target', '_blank');
+      link.setAttribute('rel', 'noopener');
     }
     function checkLink(e) {
       if (!APK_URL) { e.preventDefault(); return false; }
