@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AndroiPy · 安卓上的开源 Python IDE</title>
+  <meta name="description" content="AndroiPy 是一款运行在安卓手机/平板上的开源 Python IDE，内置自包含 Termux Python 3.11 环境，支持代码编辑、智能补全、内置终端、pip 安装与 Web 预览。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <!-- 导航 -->
+  <header class="nav">
+    <div class="brand">
+      <span class="logo">&gt;_</span>
+      <span class="brand-name">AndroiPy</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#features">功能</a>
+      <a href="#modes">用户模式</a>
+      <a href="#download">下载</a>
+      <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <a class="btn btn-ghost" href="#download">立即下载</a>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="badge">开源 · 自包含 Python 3.11 运行环境</div>
+    <h1>把完整的 <span class="neon">Python IDE</span><br/>装进你的安卓设备</h1>
+    <p class="subtitle">
+      在手机或平板上编写、运行完整 Python 程序 —— 科学计算、网络请求、GUI、Web 服务，
+      内置终端、pip 在线装库、Git 集成，开箱即用。
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#download">下载 APK</a>
+      <a class="btn btn-ghost" href="#features">查看功能</a>
+    </div>
+    <div class="terminal-card glass">
+      <div class="term-bar">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span class="term-title">AndroiPy — python@android</span>
+      </div>
+      <pre class="term-body"><code><span class="prompt">~/workspace $</span> python main.py
+<span class="out">Hello, AndroiPy! 🚀</span>
+<span class="prompt">~/workspace $</span> pip install numpy
+<span class="out">Successfully installed numpy-2.x</span></code></pre>
+    </div>
+  </section>
+
+  <!-- 功能 -->
+  <section id="features" class="section">
+    <h2 class="section-title">核心功能</h2>
+    <div class="grid">
+      <div class="card glass">
+        <div class="icon">⌨️</div>
+        <h3>专业代码编辑器</h3>
+        <p>Python 语法高亮、行号、明暗主题、智能补全与函数签名提示（pylsp 驱动）、实时语法检查下划线。</p>
+      </div>
+      <div class="card glass">
+        <div class="icon">🐍</div>
+        <h3>内置 Python 3.11</h3>
+        <p>基于 Termux 的自包含运行环境，无需另装 Termux：标准库、科学计算、网络、GUI 全场景支持。</p>
+      </div>
+      <div class="card glass">
+        <div class="icon">📦</div>
+        <h3>pip 在线安装</h3>
+        <p>在终端直接 <code>pip install</code> 第三方库，随用随装，科学计算栈开箱即用。</p>
+      </div>
+      <div class="card glass">
+        <div class="icon">🖥️</div>
+        <h3>内置交互终端</h3>
+        <p>伪终端对接 bash / python，支持 shell 命令与交互式 REPL，复制粘贴一应俱全。</p>
+      </div>
+      <div class="card glass">
+        <div class="icon">🌐</div>
+        <h3>Web 服务预览</h3>
+        <p>运行 Flask / FastAPI 本地服务，App 内 WebView 即时预览你的网页。</p>
+      </div>
+      <div class="card glass">
+        <div class="icon">🔀</div>
+        <h3>Git / GitHub 集成</h3>
+        <p>App 内克隆、提交、拉取仓库，通过 Token 安全鉴权，配合开源定位。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 用户模式 -->
+  <section id="modes" class="section">
+    <h2 class="section-title">为不同用户而设计</h2>
+    <p class="section-sub">在设置中一键切换，AndroiPy 会调整默认示例与界面提示。</p>
+    <div class="grid modes">
+      <div class="mode glass"><span class="mode-tag beginner">初学者 / 学生</span><p>从零开始，循序渐进学习 Python，内置示例与新手引导。</p></div>
+      <div class="mode glass"><span class="mode-tag devops">移动开发 / 运维</span><p>随时随地编写脚本、跑命令、管理文件。</p></div>
+      <div class="mode glass"><span class="mode-tag data">数据科学 / AI</span><p>使用 numpy / pandas / matplotlib 做移动端分析。</p></div>
+      <div class="mode glass"><span class="mode-tag general">通用全功能</span><p>面向所有 Python 用户，功能全面。</p></div>
+    </div>
+  </section>
+
+  <!-- 下载 -->
+  <section id="download" class="section">
+    <div class="download-box glass">
+      <h2 class="section-title">下载 AndroiPy</h2>
+      <p class="section-sub">支持 Android 7.0+（minSdk 24），开源免费。</p>
+      <div class="download-grid">
+        <a id="apk-link" class="dl-card" href="#" onclick="return checkLink(event)">
+          <div class="dl-icon">📲</div>
+          <div class="dl-title">下载 APK</div>
+          <div class="dl-meta">最新版本 · 自包含 Python 环境</div>
+        </a>
+        <a class="dl-card" href="https://github.com/" target="_blank" rel="noopener">
+          <div class="dl-icon">⭐</div>
+          <div class="dl-title">GitHub 源码</div>
+          <div class="dl-meta">查看文档 · 参与贡献</div>
+        </a>
+      </div>
+      <p id="dl-note" class="dl-note">下载链接即将上线，敬请期待。</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>© 2026 AndroiPy · 基于 Flutter 与 Termux 构建</span>
+    <span class="footer-links">
+      <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+      <a href="#download">下载</a>
+    </span>
+  </footer>
+
+  <script>
+    // 下载链接稍后由云端部署时填入
+    const APK_URL = ""; // TODO: 部署时替换为真实 APK 下载地址
+    const link = document.getElementById('apk-link');
+    if (APK_URL) {
+      link.setAttribute('href', APK_URL);
+      document.getElementById('dl-note').style.display = 'none';
+    }
+    function checkLink(e) {
+      if (!APK_URL) { e.preventDefault(); return false; }
+      return true;
+    }
+  </script>
+</body>
+</html>

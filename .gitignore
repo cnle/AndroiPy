@@ -1,0 +1,41 @@
+# Flutter / Dart
+.dart_tool/
+build/
+*.iml
+.packages
+.pub-cache/
+.pub/
+fluterw.bat
+
+# Flutter plugin temp
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Android
+/android/.gradle/
+/android/.kotlin/
+/android/app/debug/
+/android/app/profile/
+/android/app/release/
+/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
+/android/key.properties
+local.properties
+*.keystore
+*.jks
+
+# Local build toolchain (not part of the repo; kept only on dev machines)
+tools/
+
+# IDE / editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project internal (CodeBuddy plans etc.)
+.codebuddy/
+
+# Secrets
+.env
