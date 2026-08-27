@@ -39,3 +39,7 @@ Thumbs.db
 
 # Secrets
 .env
+
+# Large local distribution artifacts (APK zip etc.) — use netdisk/Releases instead
+*.zip
+AndroiPy*.zip
