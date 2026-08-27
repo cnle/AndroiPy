@@ -29,10 +29,10 @@
       <a href="#scenes">场景</a>
       <a href="#roadmap">路线图</a>
       <a href="#faq">FAQ</a>
-      <a href="#download">下载</a>
+      <a class="download-btn" href="#">下载</a>
       <a href="https://github.com/linwenhao123456/AndroiPy" target="_blank" rel="noopener">GitHub</a>
     </nav>
-    <a class="btn btn-ghost" href="#download">立即下载</a>
+    <a class="btn btn-ghost download-btn" href="#">立即下载</a>
   </header>
 
   <!-- Hero -->
@@ -44,7 +44,7 @@
       内置终端、pip 在线装库、Git 集成，开箱即用。无需 root、无需另装 Termux。
     </p>
     <div class="cta">
-      <a class="btn btn-primary" href="#download">下载 APK</a>
+      <a class="btn btn-primary download-btn" href="#">下载 APK</a>
       <a class="btn btn-ghost" href="#features">查看功能</a>
     </div>
     <div class="terminal-card glass">
@@ -340,18 +340,23 @@
   </footer>
 
   <script>
-    // 下载链接稍后由云端部署时填入
     const APK_URL = "https://pan.quark.cn/s/df65e992788f?pwd=H4G5";
-    const link = document.getElementById('apk-link');
-    if (APK_URL) {
-      link.setAttribute('href', APK_URL);
-      link.setAttribute('target', '_blank');
-      link.setAttribute('rel', 'noopener');
+
+    function bindDownloadLinks() {
+      if (!APK_URL) return;
+      document.querySelectorAll('.download-btn').forEach(function (el) {
+        el.setAttribute('href', APK_URL);
+        el.setAttribute('target', '_blank');
+        el.setAttribute('rel', 'noopener');
+      });
     }
+
     function checkLink(e) {
       if (!APK_URL) { e.preventDefault(); return false; }
       return true;
     }
+
+    bindDownloadLinks();
   </script>
 </body>
 </html>
