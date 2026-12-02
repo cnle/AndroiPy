@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:typed_data';
 import 'package:androipy/core/platform_channel.dart';
 
@@ -8,7 +9,7 @@ class PtySession {
   PtySession(this.id, this.stream);
 
   void write(String text) =>
-      PlatformBridge.writeToProcess(id, Uint8List.fromList(text.codeUnits));
+      PlatformBridge.writeToProcess(id, Uint8List.fromList(utf8.encode(text)));
   void writeBytes(Uint8List bytes) => PlatformBridge.writeToProcess(id, bytes);
   Future<void> resize(int cols, int rows) =>
       PlatformBridge.resizeProcess(id, cols, rows);

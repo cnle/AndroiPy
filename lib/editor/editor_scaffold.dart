@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:path/path.dart' as p;
 import 'package:androipy/app/theme.dart';
 import 'package:androipy/app/user_mode.dart';
 import 'package:androipy/editor/code_editor.dart';
 import 'package:androipy/editor/editor_controller.dart';
 import 'package:androipy/files/file_explorer.dart';
+import 'package:androipy/terminal/terminal_controller.dart';
 import 'package:androipy/terminal/terminal_view.dart';
 import 'package:androipy/preview/web_preview.dart';
-import 'package:androipy/python_runtime/python_runtime.dart';
 import 'package:androipy/main.dart';
 
 class EditorPage extends StatefulWidget {
@@ -20,21 +21,53 @@ class _EditorPageState extends State<EditorPage> {
   String? _currentPath;
   String _code = "print('Hello, AndroiPy!')\n";
   int _bottomTab = 0;
-  bool _running = false;
+  bool _previewFullscreen = false;
+  final GlobalKey _previewKey = GlobalKey();
 
   @override
   Widget build(BuildContext context) {
+    if (_previewFullscreen) {
+      return Scaffold(
+        body: SafeArea(
+          child: WebPreview(
+            key: _previewKey,
+            fullscreen: true,
+            onToggleFullscreen: _togglePreviewFullscreen,
+          ),
+        ),
+      );
+    }
+
     final mode = Provider.of<AppState>(context).userMode;
+    final terminalController = AndroiPyTerminalController.instance;
+    final isWide = MediaQuery.of(context).size.width >= 720;
+    final toolPanelHeight = (MediaQuery.of(context).size.height * 0.28)
+        .clamp(140.0, 240.0)
+        .toDouble();
+    final editor = CodeEditorWidget(
+      initialText: _code,
+      fileName: _currentPath?.split('/').last ?? 'main.py',
+      onChanged: (text) => _code = text,
+    );
+
     return Scaffold(
       appBar: AppBar(
         title: Text(_currentPath?.split('/').last ?? '未命名'),
         actions: [
-          IconButton(
-            icon: _running
-                ? const Icon(Icons.stop, color: AppTheme.danger)
-                : const Icon(Icons.play_arrow, color: AppTheme.success),
-            tooltip: _running ? '停止' : '运行',
-            onPressed: _running ? _stop : () => _run(),
+          AnimatedBuilder(
+            animation: terminalController,
+            builder: (context, _) => IconButton(
+              icon: Icon(
+                terminalController.isScriptRunning
+                    ? Icons.stop
+                    : Icons.play_arrow,
+                color: terminalController.isScriptRunning
+                    ? AppTheme.danger
+                    : AppTheme.success,
+              ),
+              tooltip: terminalController.isScriptRunning ? '停止' : '运行',
+              onPressed: _run,
+            ),
           ),
           IconButton(
             icon: const Icon(Icons.lightbulb_outline, color: AppTheme.warning),
@@ -48,27 +81,30 @@ class _EditorPageState extends State<EditorPage> {
           Expanded(
             child: Row(
               children: [
-                if (MediaQuery.of(context).size.width >= 720)
+                if (isWide)
                   SizedBox(
                     width: 240,
-                    child: FileExplorer(onOpenFile: _openFile),
+                    child: FileExplorer(
+                      onOpenFile: _openFile,
+                      onProjectDeleted: _onProjectDeleted,
+                    ),
                   ),
                 Expanded(
-                  child: CodeEditorWidget(
-                    initialText: _code,
-                    fileName: _currentPath?.split('/').last ?? 'main.py',
-                    onChanged: (t) => _code = t,
-                  ),
+                  child: isWide
+                      ? editor
+                      : Column(
+                          children: [
+                            Expanded(child: editor),
+                            SizedBox(
+                                height: toolPanelHeight, child: _rightPanel()),
+                          ],
+                        ),
                 ),
-                if (MediaQuery.of(context).size.width >= 720)
-                  SizedBox(
-                    width: 360,
-                    child: _rightPanel(),
-                  ),
+                if (isWide) SizedBox(width: 360, child: _rightPanel()),
               ],
             ),
           ),
-          if (MediaQuery.of(context).size.width < 720) _bottomTabs(),
+          if (!isWide) _bottomTabs(),
         ],
       ),
     );
@@ -76,7 +112,7 @@ class _EditorPageState extends State<EditorPage> {
 
   Widget _bottomTabs() => BottomNavigationBar(
         currentIndex: _bottomTab,
-        onTap: (i) => setState(() => _bottomTab = i),
+        onTap: (index) => setState(() => _bottomTab = index),
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.terminal), label: '终端'),
           BottomNavigationBarItem(icon: Icon(Icons.preview), label: '预览'),
@@ -87,35 +123,71 @@ class _EditorPageState extends State<EditorPage> {
   Widget _rightPanel() {
     switch (_bottomTab) {
       case 1:
-        return const WebPreview();
+        return WebPreview(
+          key: _previewKey,
+          onToggleFullscreen: _togglePreviewFullscreen,
+        );
+      case 2:
+        return FileExplorer(
+          onOpenFile: _openFile,
+          onProjectDeleted: _onProjectDeleted,
+        );
       default:
-        return const TerminalViewWidget();
+        return TerminalViewWidget(
+          controller: AndroiPyTerminalController.instance,
+        );
     }
   }
 
+  void _togglePreviewFullscreen() {
+    setState(() => _previewFullscreen = !_previewFullscreen);
+  }
+
   void _openFile(String path) async {
-    final doc = await FileService.instance.readDoc(path);
+    try {
+      final doc = await FileService.instance.readDoc(path);
+      if (!mounted) return;
+      setState(() {
+        _currentPath = path;
+        _code = doc.content;
+      });
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('无法打开文件：$error')),
+      );
+    }
+  }
+
+  void _onProjectDeleted(String projectPath) {
+    final currentPath = _currentPath;
+    if (currentPath == null || !p.isWithin(projectPath, currentPath)) return;
     setState(() {
-      _currentPath = path;
-      _code = doc.content;
+      _currentPath = null;
+      _code = "print('Hello, AndroiPy!')\n";
     });
   }
 
   Future<void> _run() async {
-    final path = _currentPath ?? '${FileService.instance.root}/main.py';
-    await FileService.instance.writeDoc(path, _code);
-    setState(() => _running = true);
+    final terminal = AndroiPyTerminalController.instance;
+    if (terminal.isScriptRunning) {
+      await terminal.stopScript();
+      return;
+    }
     try {
-      final session = await PythonRuntime.instance.runFile(path);
-      await session.stream.first;
-    } catch (e) {
-      // 运行失败已在终端输出，这里仅结束运行态
-    } finally {
-      if (mounted) setState(() => _running = false);
+      final path = _currentPath ?? '${FileService.instance.root}/main.py';
+      await FileService.instance.writeDoc(path, _code);
+      if (!mounted) return;
+      setState(() => _bottomTab = 0);
+      await terminal.runPythonFile(path);
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Python 执行失败：$error')),
+        );
+      }
     }
   }
-
-  void _stop() => setState(() => _running = false);
 
   void _showHint(UserMode mode) {
     ScaffoldMessenger.of(context).showSnackBar(
@@ -124,7 +196,7 @@ class _EditorPageState extends State<EditorPage> {
   }
 }
 
-/// 平板宽屏三栏布局（与 EditorPage 复用，仅宽度阈值不同已在 EditorPage 处理）。
+/// 平板宽屏三栏布局（与 EditorPage 复用）。
 class EditorScaffoldWide extends StatelessWidget {
   const EditorScaffoldWide({super.key});
   @override

@@ -1,15 +1,13 @@
 package com.androipy.app
 
 import android.content.Context
+import com.chaquo.python.Python
+import com.chaquo.python.android.AndroidPlatform
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
-import java.io.File
 
-/**
- * bootstrap 插件：提供 App 私有数据目录，以及首启解压入口（占位实现）。
- * 真实工程中 assets 内的 usr.tar 由构建脚本注入，这里仅返回目录并标记就绪。
- */
+/** Starts the embedded CPython runtime and exposes the app-private workspace root. */
 class BootstrapPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
     private lateinit var channel: MethodChannel
     private lateinit var context: Context
@@ -27,10 +25,20 @@ class BootstrapPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
                 result.success(dir.absolutePath)
             }
             "ensureBootstrap" -> {
-                // 真实实现：拷贝 assets/python_bootstrap/usr.tar 并解压到 dataDir/python_env
-                result.success(null)
+                try {
+                    if (!Python.isStarted()) {
+                        Python.start(AndroidPlatform(context))
+                    }
+                    val version = Python.getInstance()
+                        .getModule("androipy_runner")
+                        .callAttr("health_check")
+                        .toString()
+                    result.success(version)
+                } catch (e: Exception) {
+                    result.error("PYTHON_START_FAILED", e.message, null)
+                }
             }
-            "getVersion" -> result.success("0.1.0")
+            "getVersion" -> result.success("CPython 3.11 / Chaquopy 17.2.0")
             else -> result.notImplemented()
         }
     }

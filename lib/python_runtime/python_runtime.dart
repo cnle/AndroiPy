@@ -3,51 +3,39 @@ import 'package:androipy/core/models.dart';
 import 'package:androipy/core/platform_channel.dart';
 import 'package:androipy/python_runtime/bootstrap_manager.dart';
 
-/// 统一 Python 运行服务：运行文件 / 启动 REPL / 启动 shell 复用同一套 pty。
+/// Python script and REPL sessions backed by the embedded Chaquopy interpreter.
 class PythonRuntime {
   static final instance = PythonRuntime._();
   PythonRuntime._();
 
   final _boot = BootstrapManager.instance;
 
-  /// 运行一个 .py 文件
-  Future<PtySession> runFile(String filePath, {List<String> args = const []}) async {
-    final cmd = _boot.pythonBin;
-    final full = [filePath, ...args];
+  Future<PtySession> runFile(String filePath,
+      {List<String> args = const []}) async {
     final id = await PlatformBridge.startProcess(
-      cmd: cmd,
-      args: full,
+      cmd: _boot.pythonBin,
+      args: [filePath, ...args],
       cwd: _boot.workspaceDir,
-      env: _boot.env,
+      env: {..._boot.env, 'AW_NO_BROWSER': '1'},
     );
-    return PtySession(id, _filteredStream(id));
+    return PtySession(id, PlatformBridge.streamForProcess(id));
   }
 
-  /// 启动交互式 REPL
   Future<PtySession> startRepl() async {
     final id = await PlatformBridge.startProcess(
       cmd: _boot.pythonBin,
       cwd: _boot.workspaceDir,
       env: _boot.env,
     );
-    return PtySession(id, _filteredStream(id));
+    return PtySession(id, PlatformBridge.streamForProcess(id));
   }
 
-  /// 启动 shell
-  Future<PtySession> startShell() async {
-    final id = await PlatformBridge.startProcess(
-      cmd: _boot.bashBin,
-      cwd: _boot.workspaceDir,
-      env: _boot.env,
-    );
-    return PtySession(id, _filteredStream(id));
-  }
-
-  Stream<PtyData> _filteredStream(int id) =>
-      PlatformBridge.ptyData.where((e) => e.id == id);
+  /// The terminal is a Python REPL; Android does not provide a bundled bash.
+  Future<PtySession> startShell() => startRepl();
 }
 
-/// pip 安装封装
+/// Chaquopy packages dependencies into the APK at build time. Runtime pip
+/// installation is not enabled by this embedded interpreter.
 class PipService {
   static final instance = PipService._();
   PipService._();
@@ -60,6 +48,6 @@ class PipService {
       cwd: boot.workspaceDir,
       env: boot.env,
     );
-    return PtySession(id, PlatformBridge.ptyData.where((e) => e.id == id));
+    return PtySession(id, PlatformBridge.streamForProcess(id));
   }
 }

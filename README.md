@@ -11,16 +11,18 @@ English: AndroiPy is an open-source Python IDE for Android, shipping a self-cont
 
 ## 特性 (Features)
 
-- **自包含 Python 环境**：内置 Python 3.11（基于 Termux 构建），首次启动自动解压，离线可用。
+- **自包含 Python 环境**：通过 Chaquopy 在 APK 中嵌入 CPython 3.11，不依赖 Termux 或解压外部 Linux rootfs。
 - **代码编辑器**：语法高亮、行号、主题切换、软键盘符号栏、实时语法检查（pylsp）。
 - **智能补全**：通过 LSP（pylsp）提供自动补全与函数签名提示。
-- **内置终端**：xterm 风格交互式终端 / REPL，可运行 shell 命令与 Python。
-- **包管理**：支持 `pip install` 在线安装第三方库。
+- **内置终端**：xterm 风格 Python REPL；当前不是完整 Linux/bash shell。
+- **Python 依赖**：兼容依赖可通过 Chaquopy 构建配置打包进 APK；运行时 `pip install` 尚未启用。
 - **多文件工作区**：文件树、跨文件 import、真实目录结构。
 - **Web 预览**：在应用内 WebView 预览 Flask / FastAPI 等本地服务。
 - **Git 集成**：克隆仓库、提交、推送（配合 GitHub token）。
 - **示例与引导**：按用户模式分组的示例库 + 新手引导。
 - **响应式布局**：同时适配手机与平板。
+
+> 当前 Python 环境提供 CPython 与标准库。需要额外第三方包时，须在构建配置中声明并重新编译 APK；这不是完整的 Termux 或 Linux 环境。
 
 ## 用户模式 (User Modes)
 
@@ -41,15 +43,15 @@ Flutter (Dart)  UI 层
    ├─ 编辑器 / 终端 / 文件 / 预览 / Git  (lib/)
    │
    └─ Platform Channel  ──►  Android (Kotlin) 原生插件
-                                ├─ PtyPlugin      进程桥接 (stdin/stdout/stderr)
-                                └─ BootstrapPlugin 首启解压 + 目录
+                                ├─ PtyPlugin      调用嵌入式 Python / 桥接进程输出
+                                └─ BootstrapPlugin 启动 Chaquopy CPython 3.11
                                        │
                                        ▼
-                          内置 Termux 风格 Python 环境 (usr/)
+                             APK 内的 libpython 与 Python 标准库
 ```
 
-- **原生桥接**：`PtyPlugin` 通过 `ProcessBuilder` 拉起 App 私有目录中的 `python` / `bash`，并以线程桥接 IO 流到 Dart 层。
-- **运行环境**：`BootstrapManager` 在首启时将内置的 `usr.tar` 解压到私有目录，后续通过 `PythonRuntime` 统一管理运行 / REPL / shell 会话。
+- **原生桥接**：`PtyPlugin` 将 Python 请求交给 Chaquopy，并把输出传回 Dart 层；其他进程桥接仍由 `ProcessBuilder` 处理。
+- **运行环境**：`BootstrapManager` 准备 App 私有工作区；Chaquopy 在安装时提供 CPython 3.11，不再依赖 `usr.tar`。
 - **LSP**：`LspClient` 以 stdio JSON-RPC 与 `pylsp` 通信，提供补全与诊断。
 
 ## 快速开始 (Getting Started)
@@ -58,6 +60,7 @@ Flutter (Dart)  UI 层
 
 - Flutter **3.47.x**
 - JDK **17**
+- 主机端 Python **3.11**（供 Chaquopy 构建 Python 扩展）
 - Android SDK（minSdk 24 / Android 7.0+）
 - 一台安卓设备（手机或平板）或模拟器
 

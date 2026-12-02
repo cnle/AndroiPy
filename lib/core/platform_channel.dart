@@ -7,9 +7,27 @@ class PlatformBridge {
   static const _boot = MethodChannel('com.androipy/bootstrap');
 
   static final _dataController = StreamController<PtyData>.broadcast();
+  static final Map<int, StreamController<PtyData>> _sessionControllers = {};
+  static final Map<int, List<PtyData>> _pendingData = {};
   static bool _listening = false;
 
   static Stream<PtyData> get ptyData => _dataController.stream;
+
+  /// Creates a single-consumer stream and replays events received before it was requested.
+  static Stream<PtyData> streamForProcess(int id) {
+    final controller = StreamController<PtyData>();
+    _sessionControllers[id] = controller;
+    final buffered = _pendingData.remove(id) ?? const <PtyData>[];
+    for (final event in buffered) {
+      if (event.kind == 'done') {
+        controller.close();
+        _sessionControllers.remove(id);
+        break;
+      }
+      controller.add(event);
+    }
+    return controller.stream;
+  }
 
   static void _ensureListening() {
     if (_listening) return;
@@ -19,7 +37,21 @@ class PlatformBridge {
         final id = call.arguments['id'] as int;
         final kind = call.arguments['kind'] as String;
         final data = call.arguments['data'] as Uint8List;
-        _dataController.add(PtyData(id: id, kind: kind, data: data));
+        final event = PtyData(id: id, kind: kind, data: data);
+        _dataController.add(event);
+
+        final controller = _sessionControllers[id];
+        if (controller != null) {
+          if (kind == 'done') {
+            controller.close();
+            _sessionControllers.remove(id);
+          } else {
+            controller.add(event);
+          }
+        } else {
+          final pending = _pendingData.putIfAbsent(id, () => <PtyData>[]);
+          if (pending.length < 512) pending.add(event);
+        }
       }
       return null;
     });
@@ -51,6 +83,8 @@ class PlatformBridge {
 
   static Future<void> killProcess(int id) async {
     await _pty.invokeMethod('kill', {'id': id});
+    _sessionControllers.remove(id)?.close();
+    _pendingData.remove(id);
   }
 
   static Future<String> getAppDataDir() async {
@@ -58,8 +92,10 @@ class PlatformBridge {
     return dir!;
   }
 
-  static Future<void> ensureBootstrap({required Function(double) onProgress}) async {
+  static Future<void> ensureBootstrap(
+      {required Function(double) onProgress}) async {
     await _boot.invokeMethod('ensureBootstrap');
+    onProgress(1.0);
   }
 
   static Future<String> getBootstrapVersion() async {

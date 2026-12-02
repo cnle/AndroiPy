@@ -1,5 +1,5 @@
 name: androipy
-description: AndroiPy —— 运行在安卓上的开源 Python IDE，内置自包含 Termux Python 环境。
+description: AndroiPy —— 运行在安卓上的开源 Python IDE，内嵌 CPython 3.11。
 publish_to: 'none'
 version: 0.1.0+1
 
@@ -39,6 +39,3 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  assets:
-    - assets/python_bootstrap/
-    - assets/examples/

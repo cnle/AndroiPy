@@ -33,6 +33,15 @@ class _CodeEditorWidgetState extends State<CodeEditorWidget> {
   }
 
   @override
+  void didUpdateWidget(covariant CodeEditorWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.initialText != widget.initialText &&
+        _controller.text != widget.initialText) {
+      _controller.text = widget.initialText;
+    }
+  }
+
+  @override
   void dispose() {
     _controller.dispose();
     super.dispose();
@@ -65,7 +74,18 @@ class _CodeEditorWidgetState extends State<CodeEditorWidget> {
 
   /// 软键盘代码输入优化：符号快捷栏
   Widget _symbolBar() {
-    const symbols = [':', '=', '()', '[]', '{}', '->', '=>', '"""', 'Tab', '  '];
+    const symbols = [
+      ':',
+      '=',
+      '()',
+      '[]',
+      '{}',
+      '->',
+      '=>',
+      '"""',
+      'Tab',
+      '  '
+    ];
     return Container(
       height: 40,
       color: AppTheme.bgPanel,
@@ -82,7 +102,8 @@ class _CodeEditorWidgetState extends State<CodeEditorWidget> {
               _controller.insertStr(s);
             }
           },
-          child: Text(symbols[i], style: const TextStyle(color: AppTheme.primaryCyan)),
+          child: Text(symbols[i],
+              style: const TextStyle(color: AppTheme.primaryCyan)),
         ),
       ),
     );
@@ -91,7 +112,8 @@ class _CodeEditorWidgetState extends State<CodeEditorWidget> {
 
 /// 编辑器高亮主题（深色）
 const androidPyTheme = {
-  'root': TextStyle(backgroundColor: Color(0xFF0D1117), color: Color(0xFFE6EDF3)),
+  'root':
+      TextStyle(backgroundColor: Color(0xFF0D1117), color: Color(0xFFE6EDF3)),
   'keyword': TextStyle(color: Color(0xFFFF7B72)),
   'comment': TextStyle(color: Color(0xFF8B949E), fontStyle: FontStyle.italic),
   'string': TextStyle(color: Color(0xFFA5D6FF)),
